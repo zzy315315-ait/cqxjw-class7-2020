@@ -188,7 +188,14 @@ if(!sessionStorage.getItem('from_login')){
 var _b = "https://ekfntkpjqzmkibdimtru.supabase.co";
 var _a = "sb_publishable_Z3wpxD9ZRbXm9-gPPQOGZg_KKhr_yIs";
 var _g = "https://cqxjw-class7-2020-2.pages.dev/admin-main.html";
-var _adminUids = ["919f3af0-801d-4d7b-87b4-03bedc9d2896", "6522e17f-14ea-4f1f-b20d-10457d598fef"];
+var _adminUids = [
+  "919f3af0-801d-4d7b-87b4-03bedc9d2896",  // 超管
+  "6522e17f-14ea-4f1f-b20d-10457d598fef", // admin
+  "5964bb63-a902-4215-b9d6-05f0555b1c1c",  // 管理员验证账户
+  "5c2a58fa-f594-4a9c-a2d7-e2dcc3d04fec",  // 7号 唐颢原
+  "f915625c-7fb5-48b8-809e-7c12ab2b7c49"   // 12号 周子义
+];
+var _devSids = ["3", "7", "12", "19"];
 var _loginBusy = false;
 
 // 名字→学号映射表
@@ -221,9 +228,14 @@ function _e(_x, _t){
   return null;
 }
 
-// 管理员角色校验（用UID白名单，不依赖user_metadata.role）
+// 管理员角色校验：UID 白名单 + 角色兜底（admin/super_admin/verify_admin）+ 开发者学号兜底
 function _v(_uid, _meta){
   if(_uid && _adminUids.indexOf(_uid.toLowerCase()) >= 0) return true;
+  if(_meta){
+    var r = String(_meta.role || "").toLowerCase();
+    if(["admin", "super_admin", "verify_admin"].indexOf(r) >= 0) return true;
+    if(_meta.student_id && _devSids.indexOf(String(_meta.student_id)) >= 0) return true;
+  }
   return false;
 }
 

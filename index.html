@@ -143,7 +143,8 @@
 
   /* 底部小字 */
   .footer-tip{
-    text-align:center;color:#a8b8e0;font-size:12px;letter-spacing:1px;
+    display:flex;flex-direction:column;gap:8px;align-items:center;
+    color:#a8b8e0;font-size:12px;letter-spacing:1px;
     padding:12px 16px;border-radius:12px;
     background:rgba(255,255,255,0.04);
     border:1px solid rgba(255,255,255,0.08);
@@ -151,10 +152,11 @@
     transition:all .3s;
   }
   .footer-tip:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.15)}
-  .footer-tip .label{color:#8a98c0}
+  .footer-tip .tip-row{display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;flex-wrap:nowrap;width:100%}
+  .footer-tip .label{color:#8a98c0;white-space:nowrap}
   .footer-tip a{
-    color:#6bb5ff;text-decoration:none;font-weight:700;cursor:pointer;
-    transition:all .2s;padding:2px 6px;border-radius:6px;
+    color:#6bb5ff;text-decoration:none;font-weight:700;cursor:pointer;white-space:nowrap;
+    transition:all .2s;padding:6px 12px;border-radius:8px;
   }
   .footer-tip a:hover{color:#9bd0ff;background:rgba(107,181,255,0.12);text-decoration:underline}
 
@@ -241,9 +243,8 @@
       <button class="btn btn-register" onclick="goRegister()">注册账号</button>
     </div>
     <div class="footer-tip">
-      <span class="label">是管理员？</span><a onclick="goAdmin()">点这里</a>
-      &nbsp;&nbsp;|&nbsp;&nbsp;
-      <span class="label">忘记密码？</span><a onclick="goForgot()">点此找回</a>
+      <div class="tip-row"><span class="label">是管理员？</span><a onclick="goAdmin()">点这里</a></div>
+      <div class="tip-row"><span class="label">忘记密码？</span><a onclick="goForgot()">点此找回</a></div>
     </div>
   </div>
 </div>
