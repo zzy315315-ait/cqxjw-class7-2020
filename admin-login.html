@@ -127,6 +127,18 @@
 </head>
 <body>
 <script>
+/* 兼容跳转：三类登录已合并到统一入口 index.html，旧链接落到「管理员」标签 */
+(function(){
+  var map = { "internal-login.html":"internal", "other-login.html":"other", "admin-login.html":"admin" };
+  var page = location.pathname.split('/').pop();
+  var type = map[page];
+  if(!type) return;
+  var q = new URLSearchParams(location.search);
+  q.set('type', type);
+  location.replace('index.html?' + q.toString());
+})();
+</script>
+<script>
 // 设置人机验证通过标记，防止返回登录页时被重新验证
 sessionStorage.setItem('_v', '1');
 </script>

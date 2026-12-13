@@ -14,7 +14,6 @@
   /* 背景层 */
   .bg{position:fixed;inset:0;z-index:-2;background:url('2.jpg') center/cover no-repeat;filter:blur(2px) brightness(0.72) saturate(1.12);transform:scale(1.05)}
   .bg-mask{position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(8,16,45,0.5) 0%,rgba(18,10,55,0.4) 50%,rgba(5,12,38,0.6) 100%)}
-  /* 背景动态光球 */
   .bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
   .bg-glow::before,.bg-glow::after{
     content:'';position:absolute;width:550px;height:550px;border-radius:50%;
@@ -64,12 +63,11 @@
     backdrop-filter:blur(28px) saturate(1.8);
     -webkit-backdrop-filter:blur(28px) saturate(1.8);
     border:1px solid rgba(255,255,255,0.18);
-    border-radius:28px;padding:52px 42px 38px;
+    border-radius:28px;padding:44px 38px 32px;
     box-shadow:0 24px 70px rgba(0,0,0,0.4),0 0 1px rgba(255,255,255,0.3) inset,0 0 70px rgba(74,144,255,0.08);
     animation:cardIn 1.1s cubic-bezier(.22,1,.36,1) both;
     position:relative;overflow:hidden;
   }
-  /* 卡片顶部光带 */
   .card::before{
     content:'';position:absolute;top:0;left:0;right:0;height:2px;
     background:linear-gradient(90deg,transparent,#5ba8ff,#c66bff,transparent);
@@ -81,130 +79,105 @@
     to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
   }
 
-  /* 登录大字 */
   .title{
-    text-align:center;font-size:46px;font-weight:900;letter-spacing:10px;
+    text-align:center;font-size:40px;font-weight:900;letter-spacing:8px;
     background:linear-gradient(135deg,#6bb5ff 0%,#7b8bff 35%,#a07bff 70%,#c66bff 100%);
     background-size:200% 200%;
     -webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;
-    margin-bottom:10px;
+    margin-bottom:8px;
     filter:drop-shadow(0 4px 24px rgba(91,168,255,0.4));
     animation:titleGlow 4s ease-in-out infinite,gradientMove 5s ease infinite;
   }
   @keyframes titleGlow{0%,100%{filter:drop-shadow(0 4px 24px rgba(91,168,255,0.4))}50%{filter:drop-shadow(0 4px 36px rgba(198,107,255,0.55))}}
   @keyframes gradientMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-  .subtitle{
-    text-align:center;color:#7a8ab5;font-size:12px;letter-spacing:4px;
-    margin-bottom:40px;animation:fadeInUp 1s .3s both;
-  }
+  .subtitle{text-align:center;color:#7a8ab5;font-size:12px;letter-spacing:4px;margin-bottom:26px;animation:fadeInUp 1s .3s both}
   @keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
-  /* 按钮组 */
-  .btn-group{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
-  .btn{
-    width:100%;padding:15px 20px;border-radius:16px;border:none;
-    font-size:15px;font-weight:700;letter-spacing:3px;cursor:pointer;
-    transition:all .3s cubic-bezier(.22,1,.36,1);
-    position:relative;overflow:hidden;
+  /* 身份切换标签 */
+  .tabs{display:flex;gap:8px;margin-bottom:24px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:6px}
+  .tab{
+    flex:1;padding:10px 6px;border:none;border-radius:12px;background:transparent;
+    color:#9aa8d0;font-size:13px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:all .25s;
   }
-  .btn-primary{
-    background:linear-gradient(135deg,#4a90ff,#6b5bff,#8b5bff);
-    background-size:200% 200%;
-    color:#fff;box-shadow:0 8px 28px rgba(74,144,255,0.4);
-    animation:fadeInUp 1s .45s both,gradientMove 5s ease infinite;
-  }
-  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 42px rgba(74,144,255,0.55)}
-  .btn-primary:active{transform:translateY(-1px) scale(.98)}
-  .btn-ghost{
-    background:rgba(255,255,255,0.06);
-    color:#c8d4f0;border:1px solid rgba(255,255,255,0.18);
-    animation:fadeInUp 1s .6s both;
-  }
-  .btn-ghost:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.35);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.25)}
-  .btn-ghost:active{transform:translateY(-1px) scale(.98)}
-  .btn-register{
-    background:linear-gradient(135deg,rgba(74,222,128,0.15),rgba(34,197,94,0.1));
-    color:#4ade80;border:1px solid rgba(74,222,128,0.3);
-    animation:fadeInUp 1s .65s both;
-  }
-  .btn-register:hover{background:rgba(74,222,128,0.25);border-color:rgba(74,222,128,0.5);transform:translateY(-3px);box-shadow:0 10px 30px rgba(74,222,128,0.2)}
-  .btn-register:active{transform:translateY(-1px) scale(.98)}
-  .btn-other{
-    background:linear-gradient(135deg,rgba(251,191,36,0.15),rgba(245,158,11,0.1));
-    color:#fbbf24;border:1px solid rgba(251,191,36,0.3);
-    animation:fadeInUp 1s .55s both;
-  }
-  .btn-other:hover{background:rgba(251,191,36,0.25);border-color:rgba(251,191,36,0.5);transform:translateY(-3px);box-shadow:0 10px 30px rgba(251,191,36,0.2)}
-  .btn-other:active{transform:translateY(-1px) scale(.98)}
-  /* 按钮光带 */
-  .btn::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.28),transparent);transition:left .7s}
-  .btn:hover::after{left:130%}
+  .tab.active{background:linear-gradient(135deg,#4a90ff,#6b5bff);color:#fff;box-shadow:0 6px 20px rgba(74,144,255,0.35)}
+  .tab:active{transform:scale(.97)}
 
-  /* 底部小字 */
-  .footer-tip{
-    display:flex;flex-direction:column;gap:8px;align-items:center;
-    color:#a8b8e0;font-size:12px;letter-spacing:1px;
-    padding:12px 16px;border-radius:12px;
-    background:rgba(255,255,255,0.04);
-    border:1px solid rgba(255,255,255,0.08);
-    animation:fadeInUp 1s .75s both;
-    transition:all .3s;
-  }
-  .footer-tip:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.15)}
-  .footer-tip .tip-row{display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;flex-wrap:nowrap;width:100%}
-  .footer-tip .label{color:#8a98c0;white-space:nowrap}
-  .footer-tip a{
-    color:#6bb5ff;text-decoration:none;font-weight:700;cursor:pointer;white-space:nowrap;
-    transition:all .2s;padding:6px 12px;border-radius:8px;
-  }
-  .footer-tip a:hover{color:#9bd0ff;background:rgba(107,181,255,0.12);text-decoration:underline}
+  /* 表单字段 */
+  .field{margin-bottom:18px;animation:fadeInUp 1s both}
+  .field label{display:block;color:#9aa8d0;font-size:12px;font-weight:600;margin-bottom:8px;letter-spacing:1.5px;text-transform:uppercase}
+  .field input{width:100%;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#e8efff;font-size:15px;outline:none;transition:all .3s cubic-bezier(.22,1,.36,1)}
+  .field input::placeholder{color:#5a6890}
+  .field input:focus{border-color:rgba(91,168,255,0.7);background:rgba(255,255,255,0.1);box-shadow:0 0 0 4px rgba(91,168,255,0.12),0 0 20px rgba(91,168,255,0.15)}
+  .field input.shake{animation:shake .4s;border-color:rgba(255,107,107,0.6)!important}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+  .remember-me{display:flex;align-items:center;gap:8px;margin:2px 0 14px;cursor:pointer}
+  .remember-me input[type="checkbox"]{width:16px;height:16px;accent-color:#4a90ff;cursor:pointer}
+  .remember-me label{font-size:12px;color:#7a8ab5;cursor:pointer;letter-spacing:.5px}
+
+  .btn-login{width:100%;padding:15px;border-radius:14px;border:none;cursor:pointer;background:linear-gradient(135deg,#4a90ff,#6b5bff,#8b5bff);background-size:200% 200%;color:#fff;font-size:15px;font-weight:700;letter-spacing:6px;margin-top:8px;transition:all .3s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;box-shadow:0 8px 28px rgba(74,144,255,0.4);animation:fadeInUp 1s .65s both,gradientMove 4s ease infinite}
+  .btn-login:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(74,144,255,0.55)}
+  .btn-login:active{transform:translateY(-1px) scale(.98)}
+  .btn-login:disabled{opacity:.65;cursor:not-allowed;transform:none}
+  .btn-login::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);transition:left .7s}
+  .btn-login:hover::after{left:130%}
+
+  .tip{text-align:center;margin-top:16px;color:#5a6890;font-size:11px;letter-spacing:1px;line-height:1.8}
+  .tip b{color:#7a8ab5;font-weight:600}
+  .tip a{display:inline-block;padding:8px 12px;color:#7bc0ff;cursor:pointer;text-decoration:none}
+  .tip-row{text-align:center;margin-top:6px}
+  .tip-row a{color:#6bb5ff;text-decoration:none;font-weight:700;cursor:pointer;padding:6px 12px;border-radius:8px;white-space:nowrap}
+  .tip-row a:hover{color:#9bd0ff;background:rgba(107,181,255,0.12);text-decoration:underline}
+
+  /* 底部次要按钮 */
+  .extra-group{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+  .btn{width:100%;padding:13px 18px;border-radius:14px;border:none;font-size:14px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all .3s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+  .btn-ghost{background:rgba(255,255,255,0.06);color:#c8d4f0;border:1px solid rgba(255,255,255,0.18)}
+  .btn-ghost:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.35);transform:translateY(-3px)}
+  .btn-register{background:linear-gradient(135deg,rgba(74,222,128,0.15),rgba(34,197,94,0.1));color:#4ade80;border:1px solid rgba(74,222,128,0.3)}
+  .btn-register:hover{background:rgba(74,222,128,0.25);border-color:rgba(74,222,128,0.5);transform:translateY(-3px)}
 
   /* 弹窗 */
   .modal-mask{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.55);backdrop-filter:blur(6px)}
   .modal-mask.show{display:flex;animation:fadeIn .35s both}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  .modal{
-    background:rgba(22,26,52,0.97);backdrop-filter:blur(24px);
-    border:1px solid rgba(255,255,255,0.15);border-radius:22px;
-    padding:32px 36px;max-width:350px;width:90%;text-align:center;
-    animation:modalIn .5s cubic-bezier(.34,1.56,.64,1) both;
-    box-shadow:0 20px 60px rgba(0,0,0,0.5);
-  }
+  .modal{background:rgba(22,26,52,0.97);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.15);border-radius:22px;padding:32px 36px;max-width:360px;width:90%;text-align:center;animation:modalIn .5s cubic-bezier(.34,1.56,.64,1) both;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
   @keyframes modalIn{from{opacity:0;transform:scale(.8) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  .modal.success{border-color:rgba(107,255,155,0.5)}
+  .modal.error{border-color:rgba(255,107,107,0.5)}
+  .modal.warn{border-color:rgba(255,200,80,0.5)}
   .modal .icon{font-size:48px;margin-bottom:14px;animation:iconPop .5s cubic-bezier(.34,1.56,.64,1) both}
   @keyframes iconPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
   .modal .msg{color:#e8efff;font-size:15px;line-height:1.7;margin-bottom:22px}
+  .modal .msg .detail{display:block;margin-top:10px;font-size:12px;color:#8a98c0;line-height:1.6}
   .modal .ok-btn{padding:11px 40px;border-radius:12px;border:none;cursor:pointer;background:linear-gradient(135deg,#4a90ff,#6b5bff);color:#fff;font-size:14px;font-weight:600;letter-spacing:2px;transition:all .25s;box-shadow:0 4px 16px rgba(74,144,255,0.35)}
   .modal .ok-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(74,144,255,0.5)}
   .modal .ok-btn:active{transform:scale(.97)}
+
+  .loading{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
 
   @media(max-width:480px){
     .brand{font-size:12px;top:14px;left:14px;padding:8px 12px}
     .brand .sub{font-size:10px}
     .clock{font-size:12px;top:14px;right:14px;padding:8px 12px}
     .clock .weekday{font-size:10px}
-    .card{padding:38px 28px 30px;border-radius:24px}
-    .title{font-size:36px;letter-spacing:6px}
+    .card{padding:34px 26px 26px;border-radius:24px}
+    .title{font-size:32px;letter-spacing:5px}
   }
   @media(max-width:380px){
     .wrap{padding:14px}
-    .card{padding:30px 20px 24px;border-radius:20px}
-    .title{font-size:30px;letter-spacing:4px}
-    .subtitle{margin-bottom:26px}
-    .btn-group{gap:12px;margin-bottom:24px}
-    .btn{padding:13px 16px;font-size:14px}
+    .card{padding:28px 20px 22px;border-radius:20px}
+    .title{font-size:28px;letter-spacing:4px}
+    .subtitle{margin-bottom:20px}
   }
   @media(max-height:500px) and (orientation:landscape){
     html,body{overflow:auto}
     .wrap{align-items:flex-start;padding:16px}
     .card{padding:24px 26px;margin:16px 0;max-width:410px}
     .title{font-size:26px;letter-spacing:4px;margin-bottom:6px}
-    .subtitle{margin-bottom:18px}
-    .btn-group{gap:10px;margin-bottom:18px}
-    .btn{padding:12px 16px}
-    .brand{top:12px;left:12px}
-    .clock{top:12px;right:12px}
+    .subtitle{margin-bottom:16px}
   }
 </style>
 <script src="captcha-verify.js" defer></script>
@@ -216,7 +189,6 @@
 <div class="bg-mask"></div>
 <div class="bg-glow"></div>
 
-<!-- 左上角标题 -->
 <div class="brand">
   <img src="xiaohui.png" class="brand-logo" alt="重庆谢家湾学校校徽">
   <div class="brand-text">
@@ -225,33 +197,74 @@
   </div>
 </div>
 
-<!-- 右上角时间 -->
 <div class="clock">
   <div class="weekday" id="weekday">星期--</div>
   <div id="time">--:--:--</div>
 </div>
 
-<!-- 居中卡片 -->
 <div class="wrap">
   <div class="card">
     <div class="title">登录</div>
-    <div class="subtitle">2020级7班 · 毕业记忆</div>
-    <div class="btn-group">
-      <button class="btn btn-primary" onclick="goInternal()">班级同学登录</button>
-      <button class="btn btn-other" onclick="goOther()">其他用户登录</button>
+    <div class="subtitle" id="subtitle">2020级7班 · 毕业记忆</div>
+
+    <!-- 身份切换：班级同学 / 其他用户 / 管理员（同一页面内切换，不再跳其他 HTML） -->
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-type="internal" onclick="switchType('internal')">班级同学</button>
+      <button class="tab" data-type="other" onclick="switchType('other')">其他用户</button>
+      <button class="tab" data-type="admin" onclick="switchType('admin')">管理员</button>
+    </div>
+
+    <!-- 登录表单 -->
+    <div id="loginCard">
+      <div class="field">
+        <label>账号</label>
+        <input type="text" id="accInput" placeholder="输入名字、学号或者邮箱都行" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input type="password" id="pwdInput" placeholder="默认是学号哦" autocomplete="off">
+      </div>
+      <div class="remember-me" id="rememberRow" style="display:none">
+        <label><input type="checkbox" id="rememberMe"> 保持登录（30 天）</label>
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="doLogin()">进 入</button>
+      <div class="tip" id="loginTip">只有2020级7班的同学和老师能进<br>老师默认密码 <b>DENGLAOSHI</b><br>同学初始密码：1位学号重复6遍，2位学号重复3遍</div>
+      <div class="tip-row" id="forgotRow"><a onclick="goForgot()">忘记密码？点此找回</a></div>
+    </div>
+
+    <!-- 找回密码表单 -->
+    <div id="forgotCard" style="display:none">
+      <div class="field">
+        <label>学号</label>
+        <input type="text" id="fSid" placeholder="老师请输入 teacher" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>姓名</label>
+        <input type="text" id="fName" placeholder="请输入姓名" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>新密码</label>
+        <input type="password" id="fPwd" placeholder="请输入新密码（至少6位）" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>确认新密码</label>
+        <input type="password" id="fPwd2" placeholder="请再次输入新密码" autocomplete="off">
+      </div>
+      <button class="btn-login" id="fBtn" onclick="submitReset()">提交申请</button>
+      <div class="tip" style="margin-top:10px"><a onclick="backToLogin()">← 返回登录</a></div>
+    </div>
+
+    <!-- 访客 / 注册（独立入口，不并入上面的身份表单） -->
+    <div class="extra-group">
       <button class="btn btn-ghost" onclick="goVisitor()">访客登录</button>
       <button class="btn btn-register" onclick="goRegister()">注册账号</button>
-    </div>
-    <div class="footer-tip">
-      <div class="tip-row"><span class="label">是管理员？</span><a onclick="goAdmin()">点这里</a></div>
-      <div class="tip-row"><span class="label">忘记密码？</span><a onclick="goForgot()">点此找回</a></div>
     </div>
   </div>
 </div>
 
 <!-- 通用弹窗 -->
 <div class="modal-mask" id="modalMask">
-  <div class="modal">
+  <div class="modal" id="modalBox">
     <div class="icon" id="modalIcon">ℹ️</div>
     <div class="msg" id="modalMsg">提示内容</div>
     <button class="ok-btn" onclick="closeModal()">确定</button>
@@ -260,10 +273,400 @@
 
 <script>
 /* ============================================================
-   登录入口页 - 纯前端路由
+   统一登录页：班级同学 / 其他用户 / 管理员 同页切换。
+   身份验证规则与原 internal-login / other-login / admin-login 完全一致：
+   Supabase 密码校验、角色白名单、初始学号密码转换、失败次数限制、
+   强制改密判断、会话落盘与跳转目标均保留，未改动校验本身。
    ============================================================ */
 
-// 机器人检测：记录点击次数
+var _u = "https://ekfntkpjqzmkibdimtru.supabase.co";
+var _k = "sb_publishable_Z3wpxD9ZRbXm9-gPPQOGZg_KKhr_yIs";
+var _r = "https://cqxjw-class7-2020-2.pages.dev/a3x7k2m9p4q8r3t6w1y5u0i2o4.html";
+var _adminMain = "https://cqxjw-class7-2020-2.pages.dev/admin-main.html";
+var _adminUid = "919f3af0-801d-4d7b-87b4-03bedc9d2896";
+var _adminUids = [
+  "919f3af0-801d-4d7b-87b4-03bedc9d2896",  // 超管
+  "6522e17f-14ea-4f1f-b20d-10457d598fef", // admin
+  "5964bb63-a902-4215-b9d6-05f0555b1c1c",  // 管理员验证账户
+  "5c2a58fa-f594-4a9c-a2d7-e2dcc3d04fec",  // 7号 唐颢原
+  "f915625c-7fb5-48b8-809e-7c12ab2b7c49"   // 12号 周子义
+];
+var _devSids = ["3", "7", "12", "19"];
+var _loginBusy = false;
+
+// 当前身份：internal 班级同学 / other 其他用户 / admin 管理员
+var _curType = "internal";
+
+// 名字→学号映射表
+var _m = {
+  "杨明叡":"1","李梓豪":"2","陶柏彦":"3","李镇宇":"4","张清源":"5","周兴":"6",
+  "唐颢原":"7","罗楚天":"8","李昊辰":"9","陈俊宇":"10","刘培正":"11","周子义":"12",
+  "张泽棵":"13","李宗潮":"14","孙榆桐":"15","刘琨正":"16","陈俊晓":"17","李博宇":"18",
+  "毛艺杰":"19","罗迦蓝":"20","赵梓成":"21","陆蔼琳":"22","叶梦涵":"23","种沁佳":"24",
+  "王正玟":"25","黄可嘉":"26","陈夏":"27","周芷觅":"28","王乙棠":"29","杨云迪":"30",
+  "孟姝菡":"31","莫钕忱":"32","黄圣意":"33","叶诗颖":"34","郭梓琳":"35","官琬钰":"36",
+  "熊湙铃":"37","吴苓萁":"38","张景怡":"39","樊禹希":"40","陈以柔":"41","陈诗颖":"42"
+};
+var _sidName = {};
+for(var _n in _m){ _sidName[_m[_n]] = _n; }
+_sidName["teacher"] = "邓老师";
+
+// 检测输入格式
+function _f(_x){
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(_x)) return "email";
+  if(/^\d+$/.test(_x)) return "sid";
+  return "name";
+}
+
+// 班级/其他用户：名字/学号 → 邮箱（精确 + 去空格模糊 + 包含匹配，与原 internal 一致）
+function _eClass(_x, _t){
+  if(_t === "email") return _x;
+  if(_t === "sid") return _x + "@class20207.com";
+  _x = _x.trim();
+  if(_x === "邓老师" || (_x.indexOf("邓") >= 0 && _x.length <= 4)){
+    return "denglaoshi@class20207.com";
+  }
+  var _s = _m[_x];
+  if(_s) return _s + "@class20207.com";
+  var _clean = _x.replace(/\s/g, "");
+  for(var _n in _m){
+    if(_n.replace(/\s/g, "") === _clean){ return _m[_n] + "@class20207.com"; }
+  }
+  for(var _n2 in _m){
+    if(_n2.indexOf(_x) >= 0 || _x.indexOf(_n2) >= 0){ return _m[_n2] + "@class20207.com"; }
+  }
+  return null;
+}
+
+// 管理员：名字/学号 → 邮箱（精确 + 去空格模糊，与原 admin-login 一致）
+function _eAdmin(_x, _t){
+  if(_t === "email") return _x;
+  if(_t === "sid") return _x + "@class20207.com";
+  _x = _x.trim();
+  if(_x === "邓老师" || (_x.indexOf("邓") >= 0 && _x.length <= 4)){
+    return "denglaoshi@class20207.com";
+  }
+  var _s = _m[_x];
+  if(_s) return _s + "@class20207.com";
+  var _clean = _x.replace(/\s/g, "");
+  for(var _n in _m){
+    if(_n.replace(/\s/g, "") === _clean){ return _m[_n] + "@class20207.com"; }
+  }
+  return null;
+}
+
+// 根据邮箱获取显示名
+function _dn(_email){
+  if(_email === "denglaoshi@class20207.com") return "邓老师";
+  var _sid = _email.split("@")[0];
+  for(var _n in _m){ if(_m[_n] === _sid) return _n; }
+  return _sid;
+}
+
+// 班级/其他用户角色判断（admin / super_admin 视为管理员）
+function _role(_uid, _email, _meta){
+  if(_uid && _uid.toLowerCase() === _adminUid.toLowerCase()) return "admin";
+  if(_meta && _meta.role){
+    var _r = _meta.role.toLowerCase();
+    if(_r === "admin" || _r === "super_admin") return "admin";
+    if(_r === "unrestricted") return "unrestricted";
+    if(_r === "other") return "other";
+    if(_r === "teacher") return "teacher";
+  }
+  if(_email === "denglaoshi@class20207.com") return "teacher";
+  if(_email && _email.indexOf('@class20207.com') < 0 && _email !== "denglaoshi@class20207.com"){
+    return "other";
+  }
+  return "student";
+}
+
+// 管理员身份校验：UID 白名单 + 角色兜底 + 开发者学号兜底
+function _v(_uid, _meta){
+  if(_uid && _adminUids.indexOf(_uid.toLowerCase()) >= 0) return true;
+  if(_meta){
+    var r = String(_meta.role || "").toLowerCase();
+    if(["admin", "super_admin", "verify_admin"].indexOf(r) >= 0) return true;
+    if(_meta.student_id && _devSids.indexOf(String(_meta.student_id)) >= 0) return true;
+  }
+  return false;
+}
+
+// 各身份提示文案与控件显隐
+var _TIP = {
+  internal:{
+    acc:"输入名字、学号或者邮箱都行", pwd:"默认是学号哦",
+    tip:"只有2020级7班的同学和老师能进<br>老师默认密码 <b>DENGLAOSHI</b><br>同学初始密码：1位学号重复6遍，2位学号重复3遍",
+    remember:false, forgot:true, subtitle:"班级同学登录"
+  },
+  other:{
+    acc:"输入名字或邮箱", pwd:"输入密码",
+    tip:"其他已开通账号登录，密码为自行设置",
+    remember:false, forgot:true, subtitle:"其他用户登录"
+  },
+  admin:{
+    acc:"输入管理员账号或邮箱", pwd:"输入密码",
+    tip:"仅限超管 / 管理员 / 开发者账号进入后台",
+    remember:true, forgot:false, subtitle:"管理员登录"
+  }
+};
+
+function switchType(t){
+  if(!_TIP[t]) return;
+  _curType = t;
+  var tip = _TIP[t];
+  var tabs = document.querySelectorAll("#tabs .tab");
+  for(var i=0;i<tabs.length;i++){ tabs[i].classList.toggle("active", tabs[i].getAttribute("data-type") === t); }
+  document.getElementById("accInput").placeholder = tip.acc;
+  document.getElementById("pwdInput").placeholder = tip.pwd;
+  document.getElementById("loginTip").innerHTML = tip.tip;
+  document.getElementById("rememberRow").style.display = tip.remember ? "flex" : "none";
+  document.getElementById("forgotRow").style.display = tip.forgot ? "block" : "none";
+  document.getElementById("subtitle").textContent = tip.subtitle;
+}
+
+function _shake(el){ el.classList.add("shake"); setTimeout(function(){ el.classList.remove("shake"); }, 400); }
+
+function doLogin(){
+  if(_loginBusy) return;
+  var acc = document.getElementById("accInput").value.trim();
+  var pwd = document.getElementById("pwdInput").value;
+  var btn = document.getElementById("loginBtn");
+  var accEl = document.getElementById("accInput");
+  var pwdEl = document.getElementById("pwdInput");
+  var isAdmin = (_curType === "admin");
+
+  // 失败计数键：管理员独立，班级/其他共用（与原页面一致）
+  var failsKey = isAdmin ? "login_fails_admin" : "login_fails_internal";
+
+  // ===== 登录频率限制：一分钟内失败超5次，封禁一分钟 =====
+  var _fails = JSON.parse(localStorage.getItem(failsKey) || '[]');
+  var _now = Date.now();
+  _fails = _fails.filter(function(t){ return _now - t < 60000; });
+  localStorage.setItem(failsKey, JSON.stringify(_fails));
+  if(_fails.length >= 5){
+    var _wait = Math.ceil((60000 - (_now - _fails[0])) / 1000);
+    showModal("error","⏳","登录太频繁了","请等待 " + _wait + " 秒后再试<span class='detail'>一分钟内最多尝试5次，防止暴力破解</span>");
+    return;
+  }
+
+  if(!acc){ _shake(accEl); showModal("error","🤔","还没填账号","账号不能为空哦"); return; }
+  if(!pwd){ _shake(pwdEl); showModal("error","🔑","密码还没填","密码不能为空哦"); return; }
+
+  var type = _f(acc);
+  var email = isAdmin ? _eAdmin(acc, type) : _eClass(acc, type);
+  if(!email){
+    _shake(accEl);
+    showModal("error","🔍","没找到这个人", isAdmin ? "检查一下有没有写错<span class='detail'>账号、邮箱都可以哦</span>" : "班上好像没有叫这个名字的同学，检查一下有没有写错<span class='detail'>名字、学号、邮箱都可以哦</span>");
+    return;
+  }
+
+  // 初始密码规则：仅班级同学做学号重复拼满6位；其他用户/管理员密码原样提交
+  var pwdSend = pwd;
+  var sid = '';
+  if(!isAdmin){
+    if(email && email.indexOf('@class20207.com') > 0 && email !== "denglaoshi@class20207.com"){
+      sid = email.split('@')[0];
+    }
+    if(_curType === "internal" && sid && /^\d+$/.test(pwdSend) && pwdSend === sid){
+      var t = sid; while(t.length < 6){ t += sid; } pwdSend = t.slice(0,6);
+    }
+  }
+
+  _loginBusy = true;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loading"></span>验证中...';
+
+  fetch(_u + "/auth/v1/token?grant_type=password", {
+    method:"POST",
+    headers:{"apikey":_k,"Content-Type":"application/json"},
+    body:JSON.stringify({email:email, password:pwdSend})
+  })
+  .then(function(res){ return res.json().then(function(d){ return {status:res.status, data:d}; }); })
+  .then(function(result){
+    if(result.status === 200 && result.data.access_token){
+      var uid = result.data.user ? result.data.user.id : "";
+      var meta = result.data.user ? result.data.user.user_metadata : null;
+      var token = result.data.access_token;
+
+      if(isAdmin){
+        // ===== 管理员分支：必须通过白名单/角色校验 =====
+        if(!_v(uid, meta)){
+          _loginBusy = false; btn.disabled = false; btn.innerHTML = "进 入";
+          showModal("warn","🔒","账号不是管理员","这个账号没有后台权限，请使用管理员/开发者账号<span class='detail'>若你是同学或老师，请切换到「班级同学」</span>");
+          return;
+        }
+        var admName = result.data.user && result.data.user.user_metadata ? (result.data.user.user_metadata.name || "") : "";
+        // 落盘管理员会话（XAUTH.saveUser 双写存储 + 内存兜底）
+        try{
+          XAUTH.saveUser({
+            uid:uid, name:admName, student_id:"", email:email, role:"admin",
+            token:token, exp:Date.now() + 3600000, login_at:Date.now()
+          });
+        }catch(e){}
+        localStorage.removeItem('login_fails_admin');
+
+        // 上报登录日志（失败不阻断）
+        try{
+          fetch(_u + "/rest/v1/login_logs", {
+            method:"POST",
+            headers:{"apikey":_k,"Authorization":"Bearer "+token,"Content-Type":"application/json","Prefer":"return=minimal"},
+            body:JSON.stringify({user_id:uid, name:admName, student_id:"", role:"admin", event:'login', created_at:new Date().toISOString()})
+          }).catch(function(){});
+        }catch(e){}
+
+        XAUTH.toast('登录成功，管理员身份验证通过', 'success');
+        setTimeout(function(){
+          // 记住我：勾选存 localStorage（30 天），否则存 sessionStorage
+          var rm = document.getElementById("rememberMe").checked;
+          try{
+            if(rm){
+              localStorage.setItem('logged_in', '1');
+              localStorage.setItem('login_expire', String(Date.now() + 30*24*60*60*1000));
+              localStorage.setItem('is_admin', '1');
+            }else{
+              sessionStorage.setItem('logged_in', '1');
+              sessionStorage.setItem('is_admin', '1');
+            }
+            // 清掉可能残留的同学 sb_session
+            localStorage.removeItem('sb_session');
+            sessionStorage.removeItem('sb_session');
+          }catch(e){}
+          XAUTH.go(_adminMain);
+        }, 1300);
+        return;
+      }
+
+      // ===== 班级同学 / 其他用户分支 =====
+      var r2 = _role(uid, email, meta);
+      var name = _dn(email);
+
+      // 管理员误入 → 卡住，不跳转不保存
+      if(r2 === "admin"){
+        _loginBusy = false; btn.disabled = false; btn.innerHTML = "进 入";
+        showModal("warn","🔒","哎，你是管理员","这个入口是给同学和老师用的<span class='detail'>切换到「管理员」标签进入后台</span>");
+        return;
+      }
+
+      // 落盘普通用户会话（XAUTH.saveUser 双写存储 + 内存兜底）
+      try{
+        XAUTH.saveUser({
+          uid:uid, name:name, student_id:sid, email:email, role:r2,
+          token:token, exp:Date.now() + 3600000, login_at:Date.now()
+        });
+      }catch(e){}
+
+      // 上报登录日志（服务端统计登录次数/最近登录时间，失败不影响登录）
+      try{
+        fetch(_u + "/rest/v1/login_logs", {
+          method:"POST",
+          headers:{"apikey":_k, "Authorization":"Bearer "+token, "Content-Type":"application/json", "Prefer":"return=minimal"},
+          body:JSON.stringify({user_id:uid, name:name, student_id:sid, role:r2, event:'login', created_at:new Date().toISOString()})
+        }).catch(function(){});
+      }catch(e){}
+
+      localStorage.removeItem('login_fails_internal');
+
+      // ===== 登录次数检查：第一次提醒改密码，第二次强制改密码 =====
+      var pwdChanged = (meta && (meta.password_changed === true || meta.password_changed === '1')) ? '1' : localStorage.getItem('pwd_changed_' + uid);
+      var loginCount = parseInt(localStorage.getItem('login_count_' + uid) || '0') + 1;
+      localStorage.setItem('login_count_' + uid, String(loginCount));
+      var forcePending = localStorage.getItem('force_pending_' + uid) === '1';
+      var forceChangePwd = false;
+      var pwdHint = '';
+      if(pwdChanged){
+        try{ localStorage.removeItem('force_pending_' + uid); }catch(e){}
+      }else if(r2 !== 'unrestricted'){
+        if(forcePending || loginCount >= 2){
+          forceChangePwd = true;
+          localStorage.setItem('force_pending_' + uid, '1');
+          pwdHint = '为了账号安全，请先修改默认密码';
+        }else if(loginCount === 1){
+          pwdHint = '建议修改默认密码，保护账号安全';
+        }
+      }
+
+      var okMsg = "登录成功，欢迎" + name + "！";
+      if(type === "email"){
+        okMsg += r2 === "teacher" ? "，建议下次登录用姓名" : "，建议下次登录用姓名或学号";
+      }
+      if(pwdHint) okMsg += " " + pwdHint;
+      XAUTH.toast(okMsg, 'success');
+
+      setTimeout(function(){
+        sessionStorage.setItem('logged_in', '1');
+        if(forceChangePwd){
+          sessionStorage.setItem('force_change_pwd', '1');
+          XAUTH.go('https://cqxjw-class7-2020-4.pages.dev/change-password.html?force=1');
+        }else{
+          XAUTH.go(_r);
+        }
+      }, 1300);
+    }else{
+      // 登录失败：记录时间戳
+      var fails = JSON.parse(localStorage.getItem(failsKey) || '[]');
+      fails.push(Date.now());
+      localStorage.setItem(failsKey, JSON.stringify(fails));
+      _shake(pwdEl);
+      showModal("error","❌","登录失败", isAdmin ? "密码不对，再想想？<span class='detail'>默认密码是账号对应的初始密码</span>" : "密码错误，请重新输入<span class='detail'>默认密码是学号，改过的话用新密码</span>");
+      _loginBusy = false; btn.disabled = false; btn.innerHTML = "进 入";
+    }
+  })
+  .catch(function(err){
+    _loginBusy = false; btn.disabled = false; btn.innerHTML = "进 入";
+    showModal("error","🌐","网络异常","无法连接到服务器，请检查网络连接后重试<span class='detail'>" + err.message + "</span>");
+  });
+}
+
+/* ===== 找回密码 ===== */
+function goForgot(){
+  document.getElementById("loginCard").style.display = "none";
+  document.getElementById("forgotCard").style.display = "block";
+}
+function backToLogin(){
+  document.getElementById("forgotCard").style.display = "none";
+  document.getElementById("loginCard").style.display = "block";
+}
+function submitReset(){
+  var fSid = document.getElementById("fSid");
+  var fName = document.getElementById("fName");
+  var fPwd = document.getElementById("fPwd");
+  var fPwd2 = document.getElementById("fPwd2");
+  var fBtn = document.getElementById("fBtn");
+  var sid = fSid.value.trim(), name = fName.value.trim();
+  var p1 = fPwd.value, p2 = fPwd2.value;
+
+  var last = parseInt(localStorage.getItem('last_reset_submit') || '0');
+  if(Date.now() - last < 300000){
+    showModal("warn","⏳","提交太频繁","请等待几分钟后再提交申请"); return;
+  }
+  if(!sid || !name){ showModal("error","🤔","信息不全","请填写学号和姓名"); return; }
+  if(!p1 || p1.length < 6){ showModal("error","🔑","密码太短","新密码至少 6 位"); return; }
+  if(p1 !== p2){ showModal("error","🔑","两次不一致","两次输入的新密码不一致"); return; }
+  var expected = _sidName[sid];
+  if(!expected){ showModal("error","🔍","学号不存在","请核对学号是否填写正确"); return; }
+  if(expected !== name){ showModal("error","🔍","信息不匹配","学号与姓名不匹配，请核对后再提交"); return; }
+
+  fBtn.disabled = true; fBtn.innerHTML = '<span class="loading"></span>提交中...';
+  fetch(_u + "/rest/v1/password_resets", {
+    method:"POST",
+    headers:{"apikey":_k,"Authorization":"Bearer "+_k,"Content-Type":"application/json","Prefer":"return=minimal"},
+    body:JSON.stringify({student_id:sid, name:name, requested_password:p1, status:"pending"})
+  }).then(function(r){
+    if(r.ok){
+      localStorage.setItem('last_reset_submit', String(Date.now()));
+      showModal("success","✅","申请已提交","管理员会尽快为你重置，请稍后用新密码登录");
+      backToLogin();
+    }else{
+      return r.json().then(function(e){ throw new Error(e.message || e.error || '提交失败'); });
+    }
+  }).catch(function(err){
+    showModal("error","🌐","提交失败", err.message || "网络异常，请稍后再试");
+  }).finally(function(){
+    fBtn.disabled = false; fBtn.innerHTML = "提交申请";
+  });
+}
+
+/* ===== 机器人检测与访客/注册跳转（保留原有入口逻辑） ===== */
 var _clickCount = 0;
 var _clickTimes = [];
 var _isRobot = false;
@@ -271,19 +674,13 @@ var _isRobot = false;
 function _checkRobot(){
   var now = Date.now();
   _clickTimes.push(now);
-  // 只保留10秒内的点击记录
-  _clickTimes = _clickTimes.filter(function(t){return now - t < 10000});
+  _clickTimes = _clickTimes.filter(function(t){ return now - t < 10000; });
   _clickCount = _clickTimes.length;
-  // 10秒内点击超过8次，判定为机器人
-  if(_clickCount > 8){
-    _isRobot = true;
-    return true;
-  }
+  if(_clickCount > 8){ _isRobot = true; return true; }
   return false;
 }
 
 function _verifyThenGo(targetUrl, isGuest){
-  // 统一由这里跳转：访客走 XAUTH.goGuest 带上 guest=1，其余同仓库相对路径直接跳
   var _finish = function(){
     if(isGuest && typeof XAUTH !== 'undefined'){
       XAUTH.goGuest(targetUrl);
@@ -292,15 +689,11 @@ function _verifyThenGo(targetUrl, isGuest){
     }
   };
   if(_isRobot || _checkRobot()){
-    // 机器人验证：随机选择长按验证或滑动滑块验证
     if(window.CaptchaVerify){
       CaptchaVerify.verify(function(){
-        // 验证成功，重置机器人状态
-        _isRobot = false;
-        _clickTimes = [];
+        _isRobot = false; _clickTimes = [];
         _finish();
       }, function(){
-        // 验证失败，提示
         alert("验证失败，请重试");
       });
     }else{
@@ -311,14 +704,10 @@ function _verifyThenGo(targetUrl, isGuest){
   }
 }
 
-function goInternal(){ sessionStorage.setItem('from_login','1'); _verifyThenGo("internal-login.html"); }
-function goOther(){ sessionStorage.setItem('from_login','1'); sessionStorage.setItem('login_type','other'); _verifyThenGo("other-login.html"); }
 function goVisitor(){ _verifyThenGo("https://cqxjw-class7-2020-2.pages.dev/visitor.html", true); }
-function goAdmin(){ sessionStorage.setItem('from_login','1'); _verifyThenGo("admin-login.html"); }
 function goRegister(){ sessionStorage.setItem('from_login','1'); _verifyThenGo("register.html"); }
-function goForgot(){ sessionStorage.setItem('from_login','1'); _verifyThenGo("internal-login.html?forgot=1"); }
 
-/* 实时时钟 */
+/* ===== 实时时钟 ===== */
 function updateClock(){
   var now = new Date();
   var weeks = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
@@ -331,22 +720,31 @@ function updateClock(){
 updateClock();
 setInterval(updateClock, 1000);
 
-/* 弹窗 */
-function showModal(icon, msg){
+/* ===== 弹窗 ===== */
+function showModal(type, icon, title, detail){
+  var box = document.getElementById("modalBox");
+  box.className = "modal " + type;
   document.getElementById("modalIcon").textContent = icon;
-  document.getElementById("modalMsg").textContent = msg;
+  document.getElementById("modalMsg").innerHTML = title + (detail ? "<span class='detail'>" + detail + "</span>" : "");
   document.getElementById("modalMask").classList.add("show");
 }
 function closeModal(){ document.getElementById("modalMask").classList.remove("show"); }
 
-document.addEventListener("keydown", function(e){
-  if(e.key === "Enter"){
-    var mask = document.getElementById("modalMask");
-    if(mask.classList.contains("show")) closeModal();
-  }
+/* 回车提交 */
+document.getElementById("pwdInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter") doLogin();
 });
+document.getElementById("accInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter") doLogin();
+});
+
+/* 支持 URL ?type=admin|other|internal 直达对应标签，?forgot=1 直达找回卡片 */
+(function(){
+  var q = new URLSearchParams(location.search);
+  var t = q.get("type");
+  if(t && _TIP[t]) switchType(t);
+  if(q.get("forgot") === "1") goForgot();
+})();
 </script>
-<script src="perf.js" defer></script>
-<script src="visit-counter.js"></script>
 </body>
 </html>
